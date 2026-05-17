@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Bank System</title>
+
+    <style>
+      body {
+        font-family: Arial;
+        text-align: center;
+        margin-top: 50px;
+      }
+
+      .box {
+        width: 320px;
+        margin: auto;
+        padding: 20px;
+        border: 2px solid black;
+        border-radius: 10px;
+      }
+
+      input {
+        width: 90%;
+        padding: 10px;
+        margin: 10px 0;
+      }
+
+      button {
+        padding: 10px 20px;
+        margin: 5px;
+        cursor: pointer;
+      }
+
+      h2 {
+        color: green;
+      }
+
+      .show {
+        font-size: 14px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="box">
+      <h1>Simple Bank</h1>
+
+      <h2>
+        Balance: Rs.
+        <span id="balance">10000</span>
+      </h2>
+
+      <!-- Amount Input -->
+      <input type="number" id="amount" placeholder="Enter amount" />
+
+      <!-- PIN Input -->
+      <input type="password" id="pin" placeholder="Enter PIN" />
+
+      <!-- Show Hide Checkbox -->
+      <div class="show">
+        <input type="checkbox" onclick="togglePin()" style="width: auto" />
+        Show PIN
+      </div>
+
+      <br />
+
+      <button onclick="bank('deposit')">Deposit</button>
+
+      <button onclick="bank('withdraw')">Withdraw</button>
+    </div>
+
+    <script>
+      let balance = 10000;
+
+      const correctPin = "1234";
+
+      function togglePin() {
+        let pinInput = document.getElementById("pin");
+
+        if (pinInput.type === "password") {
+          pinInput.type = "text";
+        } else {
+          pinInput.type = "password";
+        }
+      }
+
+      function bank(type) {
+        let amount = Number(document.getElementById("amount").value);
+
+        let pin = document.getElementById("pin").value;
+
+        // Check amount
+        if (amount <= 0) {
+          alert("Enter valid amount");
+          return;
+        }
+
+        // Multiple of 100
+        if (amount % 100 !== 0) {
+          alert("Amount must be multiple of 100");
+          return;
+        }
+
+        // PIN Check
+        if (pin !== correctPin) {
+          alert("Wrong PIN");
+          return;
+        }
+
+        // Deposit
+        if (type === "deposit") {
+          balance = balance + amount;
+
+          alert("Deposit Successful");
+        }
+
+        // Withdraw
+        else if (type === "withdraw") {
+          if (amount > balance) {
+            alert("Insufficient Balance");
+            return;
+          }
+
+          balance = balance - amount;
+
+          alert("Withdraw Successful");
+        }
+
+        // Update balance
+        document.getElementById("balance").innerText = balance;
+
+        // Clear inputs
+        document.getElementById("amount").value = "";
+        document.getElementById("pin").value = "";
+      }
+    </script>
+  </body>
+</html>
